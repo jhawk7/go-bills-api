@@ -1,2 +1,3 @@
 *.env
 go-bills-api
+bills.json
