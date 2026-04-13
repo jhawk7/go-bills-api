@@ -12,7 +12,9 @@ This skill automates the extraction and ingestion of billing data.
 1. **Fetch**: Use `gmail.search` with `label:Bills is:unread` to find new bills.
 2. **Extract**: For each message:
     - Use `gmail.get` to retrieve the content.
-    - Extract the bill type (from sender or subject), amount (regex for `$XX.XX`), and date.
+    - Extract the bill type (from sender or subject).
+    - Extract the amount: for credit cards, use the "Statement Balance"; for other bills, use the total amount due (regex for `$XX.XX`).
+    - Extract the due date.
 3. **Save**: Consolidate the data into a `bills.json` file in the workspace.
 4. **Ingest**: Use `run_shell_command` to POST the `bills.json` content to the URL defined in your `.env` (e.g., `BILLS_API_URL`).
 5. **Finalize**: Use `gmail.modify` to remove the `UNREAD` label from the processed messages.
