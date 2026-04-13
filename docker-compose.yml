@@ -1,0 +1,9 @@
+services:
+  go-bills-api:
+    container_name: go-bills-api
+    image: jhawk7/go-bills-api:latest
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
